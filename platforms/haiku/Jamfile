@@ -1,0 +1,35 @@
+# --- Squeak Haiku Jamfile (Internal to platforms/haiku) ---
+
+TOP = ../.. ;
+SRC = $(TOP)/src ;
+CROSS = $(TOP)/platforms/cross ;
+
+LOCATE_TARGET = $(TOP)/build-haiku-objs ;
+
+# Standard Haiku Defines
+CCFLAGS += -DLSB_FIRST=1 -DVM_NAME=\"Squeak\" -DCOGMTVM=0 -D__haiku__ ;
+
+# Include Paths
+HDRS = 
+    $(SRC)/vm 
+    $(CROSS)/vm 
+    $(TOP)/platforms/haiku/vm 
+    $(TOP)/platforms/unix/vm 
+;
+
+# Source paths
+SOURCES =
+    vm/sqHaikuMain.cpp
+    vm/sqHaikuHeartbeat.cpp
+    vm/sqHaikuStubs.cpp
+    $(SRC)/vm/cogit.c
+    $(SRC)/vm/gcc386vm.s
+    # Internal Plugins
+    $(SRC)/plugins/BitBltPlugin/BitBltPlugin.c
+    $(SRC)/plugins/FilePlugin/FilePlugin.c
+    $(SRC)/plugins/MethodExtractionAlgorithm/MethodExtractionAlgorithm.c   
+;
+
+# Application
+Main Squeak : $(SOURCES) ;
+LinkLibraries Squeak : be root ;

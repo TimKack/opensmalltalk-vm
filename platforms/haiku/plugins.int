@@ -1,0 +1,2 @@
+# plugins.int - Internal plugins for Haiku
+INTERNAL_PLUGINS = BitBltPlugin FilePlugin MethodExtractionAlgorithm
